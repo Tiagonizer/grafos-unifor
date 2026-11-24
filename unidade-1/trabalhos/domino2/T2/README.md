@@ -50,7 +50,7 @@ cd unidade-1/trabalhos/domino2/T2/src
 python3 main.py < ../dados/testes/sample.in
 
 # mesma solução, importando do algs4-py do repositório
-python3 main_algs4.py < ../dados/testes/sample.in
+j
 
 # suíte de testes
 bash ../dados/testes/run_tests.sh
