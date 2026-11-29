@@ -16,7 +16,7 @@ class IndexMinPQ:
         self.pq.append(i)
         n = len(self.pq) - 1
         self.qp[i] = n
-        self.keys[i] = item
+        self.keys[i] = item 
         self.swim(n)
 
     # ADAPTADO: no original so o insert atualizava o qp. Aqui o qp tambem e
@@ -131,7 +131,12 @@ def main():
     # ADAPTADO: a matriz fica como lista de linhas (array de inteiros, que
     # ocupa pouca memoria) em vez de virar lista de adjacencia de Edge.
     # Aldeia i vira vertice i-1; na saida soma 1.
-    g = [array('i', map(int, entrada.readline().split())) for _ in range(n)]
+    g = []
+    for i in range(n):
+        numeros = []
+        for x in entrada.readline().split():
+            numeros.append(int(x))
+        g.append(array('i', numeros))
 
     mst = PrimMST(g, n)
 

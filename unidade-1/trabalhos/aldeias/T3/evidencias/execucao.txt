@@ -1,0 +1,21 @@
+$ python3 --version
+Python 3.12.12
+
+$ cd unidade-1/trabalhos/aldeias/T3/src
+$ python3 main.py < ../dados/testes/sample.in
+1 3
+1 2
+1 4
+
+$ python3 main.py < ../dados/testes/instancia_marco3.in
+1 2
+2 3
+2 4
+
+$ bash ../dados/testes/run_tests.sh
+OK   cadeia
+OK   duas_aldeias
+OK   estrela
+OK   instancia_marco3
+OK   sample
+OK   uma_aldeia

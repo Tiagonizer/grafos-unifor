@@ -1,0 +1,38 @@
+Aldeias — casos de teste
+========================
+
+Cada caso abaixo esta tambem em testes/<nome>.in (entrada) e
+testes/<nome>.out (saida esperada), no formato lido por src/main.py.
+Para rodar todos de uma vez: bash testes/run_tests.sh
+
+Formato da entrada:
+  N
+  N linhas com N inteiros (tabela de distancias)
+Saida: N-1 linhas "u v", uma por estrada (aldeias de 1 a N).
+O juiz aceita qualquer ordem das linhas e de u/v. Os arquivos .out guardam
+a ordem em que src/main.py imprime, e run_tests.sh compara exatamente.
+Cada .out foi conferido a parte: refazendo as distancias pelas estradas
+da saida se obtem de volta a tabela da entrada.
+
+1) sample — exemplo 1 do enunciado (tabela do Marco 2)
+   Cobre: estrela com centro na aldeia 1. A aresta {2,3} (peso 2) e a soma
+   1+1 do caminho 2-1-3, entao nao e estrada e o Prim nao a escolhe.
+   Saida: 1 3 / 1 2 / 1 4 (as tres estradas; a ordem muda por causa do
+   empate de peso entre 1-2 e 1-3).
+
+2) instancia_marco3 — instancia rastreada a mao no Marco 3
+   Cobre: arvore que nao e estrela (1-2, 2-3, 2-4).
+   Saida: 1 2 / 2 3 / 2 4, na mesma ordem do rastreamento do Marco 3.
+
+3) uma_aldeia — N = 1
+   Cobre: menor entrada. Nao ha estradas, entao a saida e vazia.
+
+4) duas_aldeias — N = 2
+   Cobre: unica estrada possivel entre as duas aldeias.
+
+5) cadeia — 5 aldeias em linha, todas as estradas com peso 1
+   Cobre: arvore mais "comprida" (1-2-3-4-5). Muitas arestas do grafo
+   completo repetem caminhos de varias estradas e precisam ser descartadas.
+
+6) estrela — 5 aldeias, todas ligadas a aldeia 1 com pesos diferentes
+   Cobre: estrela sem empates de peso.
