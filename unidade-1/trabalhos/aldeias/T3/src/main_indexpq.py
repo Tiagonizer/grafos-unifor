@@ -2,7 +2,24 @@
 # Classes copiadas do algs4-py; so as alteradas tem comentario "ADAPTADO".
 
 import sys
-from array import array
+
+
+class Edge:
+    def __init__(self, v, w, weight):
+        self.v = v
+        self.w = w
+        self.weight = weight
+
+    def either(self):
+        return self.v
+
+    def other(self, v):
+        if v == self.v:
+            return self.w
+        elif v == self.w:
+            return self.v
+        else:
+            raise Exception("invalid edge")
 
 
 class IndexMinPQ:
@@ -83,7 +100,8 @@ class IndexMinPQ:
 # ADAPTADO: o original recebe um EdgeWeightedGraph com objetos Edge. O grafo
 # completo tem V*(V-1)/2 arestas e guardar um Edge para cada uma estourou a
 # memoria no Kattis. Aqui o Prim recebe a propria matriz de distancias (g[v][w]
-# e o peso da aresta v-w) e o edgeTo guarda so o vertice de origem, nao um Edge.
+# e o peso da aresta v-w). O edgeTo guarda um Edge, mas so para o melhor
+# candidato de cada vertice (no maximo V vivos), nao um por par.
 class PrimMST:
     def __init__(self, g, n):
         self.n = n
@@ -111,16 +129,14 @@ class PrimMST:
                 continue
             if linha[w] < self.distTo[w]:
                 self.distTo[w] = linha[w]
-                self.edgeTo[w] = v
+                self.edgeTo[w] = Edge(v, w, linha[w])
                 if self.pq.contains(w):
                     self.pq.decrease_key(w, self.distTo[w])
                 else:
                     self.pq.insert(w, self.distTo[w])
 
-    # ADAPTADO: devolve pares (v, w) porque o edgeTo guarda vertices.
     def edges(self):
-        return [(self.edgeTo[w], w) for w in range(self.n)
-                if self.edgeTo[w] is not None]
+        return [e for e in self.edgeTo if e is not None]
 
 
 # Parte nova (nao e do algs4): leitura da entrada e saida
@@ -128,19 +144,19 @@ def main():
     entrada = sys.stdin.buffer
     n = int(entrada.readline())
 
-    # ADAPTADO: a matriz fica como lista de linhas (array de inteiros, que
-    # ocupa pouca memoria) em vez de virar lista de adjacencia de Edge.
+    # ADAPTADO: a matriz fica como lista de linhas (listas de int) em vez de
+    # virar lista de adjacencia de Edge.
     # Aldeia i vira vertice i-1; na saida soma 1.
     g = []
     for i in range(n):
-        numeros = []
-        for x in entrada.readline().split():
-            numeros.append(int(x))
-        g.append(array('i', numeros))
+        g.append([int(x) for x in entrada.readline().split()])
 
     mst = PrimMST(g, n)
 
-    saida = ["%d %d" % (v + 1, w + 1) for v, w in mst.edges()]
+    saida = []
+    for e in mst.edges():
+        u = e.either()
+        saida.append("%d %d" % (u + 1, e.other(u) + 1))
     if saida:
         print("\n".join(saida))
 
